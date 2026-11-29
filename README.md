@@ -9,7 +9,7 @@
 ![Theme](https://img.shields.io/badge/Palette-Nord%20%2F%20OneNord-88C0D0?style=for-the-badge)
 
 <!-- Drop a screenshot of your desktop here! -->
-![My Mango rice](rice.png)
+![My Mango rice](rice1.png)
 </div>
 
 ---
