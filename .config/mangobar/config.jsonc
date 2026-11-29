@@ -3,38 +3,17 @@
     "layer": "top",
 
     "modules-left": ["workspaces", "layout"],
-    "modules-center": ["window"],
-    "modules-right": [
-        "cpu",
-        "memory",
-        "custom/headset",
-        "custom/audio",
-        "clock#time",
-        "custom/power"
-    ],
+    "modules-center": ["clock#time"],
+    "modules-right": ["custom/headset", "custom/audio", "custom/power"],
 
     "workspaces": {
-        "on-click": "activate"
-    },
-
-    "window": {
-        "format": "{}",
-        "max-length": 300
-    },
-
-    "cpu": {
-        "format": " {usage}%",
-        "interval": 2
-    },
-
-    "memory": {
-        "format": " {usage}%",
-        "interval": 5
+        "on-click": "activate",
+        "tag-names": ["●","●","●","●","●","●","●","●","●"]
     },
 
     "clock#time": {
-        "format": " %H:%M",
-        "format-alt": " %a %d %b"
+        "format": " %H:%M",
+        "format-alt": " %a %d %b"
     },
 
     "custom/audio": {
@@ -43,19 +22,16 @@
         "on-click": "~/.config/mangobar/audio.sh mute",
         "on-click-right": "~/.config/mangobar/audio.sh next-sink",
         "on-scroll-up": "~/.config/mangobar/audio.sh up",
-        "on-scroll-down": "~/.config/mangobar/audio.sh down",
-        "tooltip": false
+        "on-scroll-down": "~/.config/mangobar/audio.sh down"
     },
 
     "custom/power": {
         "format": "⏻",
-        "tooltip": false,
         "on-click": "~/.config/mangobar/power-menu.sh"
     },
 
     "custom/headset": {
-      "exec": "~/.config/mangobar/headset-battery.sh",
-      "interval": 15,
-      "tooltip": false
+        "exec": "~/.config/mangobar/headset-battery.sh",
+        "interval": 15
     }
 }
