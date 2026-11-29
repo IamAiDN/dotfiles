@@ -7,7 +7,7 @@
     offset = (12, 38)
     notification_limit = 5
 
-    ### Appearance (Nord) ###
+    ### Appearance (Wisteria) ###
     font = CaskaydiaCove Nerd Font 10
     line_height = 2
     format = "<b>%s</b>\n%b"
@@ -17,7 +17,7 @@
     horizontal_padding = 14
     text_icon_padding = 12
     frame_width = 1
-    frame_color = "#434c5e"
+    frame_color = "#332e45"
     separator_height = 2
     separator_color = frame
     corner_radius = 6
@@ -37,7 +37,7 @@
     progress_bar_min_width = 150
     progress_bar_max_width = 300
     progress_bar_corner_radius = 3
-    highlight = "#88c0d0"
+    highlight = "#89b4fa"
 
     ### Behavior & Mouse ###
     idle_threshold = 120
@@ -52,19 +52,19 @@
     mouse_right_click = close_all
 
 [urgency_low]
-    background = "#242933"
-    foreground = "#d8dee9"
-    frame_color = "#3b4252"
+    background = "#221f30"
+    foreground = "#c9c3d6"
+    frame_color = "#332e45"
     timeout = 4
 
 [urgency_normal]
-    background = "#2e3440"
-    foreground = "#e5e9f0"
-    frame_color = "#88c0d0"
+    background = "#221f30"
+    foreground = "#e6e1f0"
+    frame_color = "#89b4fa"
     timeout = 6
 
 [urgency_critical]
-    background = "#2e3440"
-    foreground = "#e5e9f0"
-    frame_color = "#bf616a"
+    background = "#221f30"
+    foreground = "#e6e1f0"
+    frame_color = "#eb6f92"
     timeout = 0

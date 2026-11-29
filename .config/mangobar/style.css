@@ -1,7 +1,13 @@
-@define-color fg #e5e9f0;
-@define-color muted #4c566a;
-@define-color accent #88c0d0;
-@define-color urgent #bf616a;
+/* Wisteria palette
+   #181622 canvas   #221f30 elevated  #332e45 border
+   #6e6885 subtle   #e6e1f0 primary   #f5f1fb bright
+   #9d7cd8 keyword  #89b4fa function  #95c799 string
+   #dfb58e warning  #eb6f92 alert
+*/
+@define-color fg #e6e1f0;
+@define-color muted #6e6885;
+@define-color accent #9d7cd8;
+@define-color urgent #eb6f92;
 
 /* Text-only baseline: no pills, no padding */
 * {
