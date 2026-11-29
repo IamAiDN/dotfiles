@@ -25,7 +25,7 @@
 
     ### Icons ###
     enable_recursive_icon_lookup = true
-    icon_theme = Adwaita
+    icon_theme = Papirus-Dark
     icon_position = left
     min_icon_size = 24
     max_icon_size = 48
