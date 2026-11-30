@@ -31,6 +31,27 @@
 
 ---
 
+## 🎨 Wisteria Palette
+
+Canonical source: [`.config/zed/themes/wisteria.json`](.config/zed/themes/wisteria.json)
+
+| Color | Hex | Role |
+| :--- | :--- | :--- |
+| Background | `#181622` | Base window / terminal background |
+| Surface | `#221f30` | Panels, bars, elevated surfaces |
+| Border | `#332e45` | Borders, dividers, ANSI black |
+| Muted | `#6e6885` | Placeholders, disabled text |
+| Text (soft) | `#c9c3d6` | Secondary text |
+| Text | `#e6e1f0` | Primary foreground |
+| Accent | `#9d7cd8` | Focus, selection, cursor, magenta |
+| Blue | `#89b4fa` | Links, functions, ANSI blue |
+| Green | `#95c799` | Success, strings, ANSI green |
+| Amber | `#dfb58e` | Warning, constants, ANSI yellow |
+| Red | `#eb6f92` | Error, ANSI red |
+| Teal | `#8fc4c0` | Operators/types, ANSI cyan |
+
+---
+
 ## 📂 Repository Structure
 
 ```text
@@ -38,6 +59,8 @@ dotfiles/
 ├── .config/
 │   ├── dunst/                  # Notification daemon
 │   │   └── dunstrc
+│   ├── fastfetch/              # System info fetch
+│   │   └── config.jsonc
 │   ├── fuzzel/                 # App launcher
 │   │   └── fuzzel.ini
 │   ├── kitty/                  # Terminal emulator
@@ -61,12 +84,18 @@ dotfiles/
 │   │   └── settings.json
 │   ├── qt6ct/                  # Qt6 theming
 │   │   ├── colors/
-│   │   │   └── w2isteria.conf
+│   │   │   └── wisteria.conf
 │   │   └── qt6ct.conf
 │   ├── xdg-desktop-portal/     # Wayland portals
 │   │   └── mango-portals.conf
 │   ├── xdg-desktop-portal-wlr/
 │   │   └── config
 │   └── zed/                    # Code editor
-│       └── settings.json
+│       ├── settings.json
+│       └── themes/
+│           └── wisteria.json
+├── .local/
+│   └── share/
+│       └── color-schemes/
+│           └── Wisteria.colors
 └── README.md
