@@ -2,11 +2,11 @@
 
 # 🥭 Arch + Mango Wayland Dotfiles
 
-**A cohesive, Nord-inspired Wayland desktop environment tailored for Arch Linux.**
+**A cohesive, Wisteria-inspired Wayland desktop environment tailored for Arch Linux.**
 
 ![OS](https://img.shields.io/badge/OS-Arch%20Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)
 ![Display](https://img.shields.io/badge/Display-Wayland-FFBC00?style=for-the-badge&logo=wayland&logoColor=black)
-![Theme](https://img.shields.io/badge/Palette-Nord%20%2F%20OneNord-88C0D0?style=for-the-badge)
+![Theme](https://img.shields.io/badge/Palette-Wisteria-9D7CD8?style=for-the-badge)
 
 <!-- Drop a screenshot of your desktop here! -->
 ![My Mango rice](rice1.png)
@@ -19,13 +19,14 @@
 | Component | Tool | Highlights & Notes |
 | :--- | :--- | :--- |
 | **Compositor** | [`mango`](.config/mango) | Modular setup (`config`, `appearance`, `input`, `keybinds`, `monitors`) |
-| **Status Bar** | [`mangobar`](.config/mangobar) | Custom Nord bar with interactive audio controls, power menu, & wireless headset battery script |
+| **Status Bar** | [`mangobar`](.config/mangobar) | Custom Wisteria bar with interactive audio controls, power menu, & wireless headset battery script |
 | **Wallpaper** | `swaybg` | Lightweight Wayland background daemon spawned via `mango` (`exec_once`) |
 | **Terminal** | [`kitty`](.config/kitty) | GPU-accelerated terminal styling & font configuration |
 | **App Launcher** | [`fuzzel`](.config/fuzzel) | Fast, native Wayland application launcher |
-| **Notifications** | [`dunst`](.config/dunst) | Minimalist notification daemon rules & Nord styling |
+| **Notifications** | [`dunst`](.config/dunst) | Minimalist notification daemon rules & Wisteria styling |
 | **Editor** | [`zed`](.config/zed) | Zed editor preferences and workspace settings |
-| **Qt Theming** | [`qt6ct`](.config/qt6ct) | Unified Qt6 appearance using the `OneNordDark` color palette |
+| **TUI Editor** | [`micro`](.config/micro) | Truecolor Wisteria colorscheme for the terminal editor |
+| **Qt Theming** | [`qt6ct`](.config/qt6ct) | Unified Qt6 appearance using the `wisteria` color palette |
 | **Portals** | [`xdg-desktop-portal`](.config/xdg-desktop-portal) | Screen sharing, file pickers, and `wlr` portal integration |
 
 ---
@@ -53,9 +54,14 @@ dotfiles/
 │   │   ├── headset-battery.sh
 │   │   ├── power-menu.sh
 │   │   └── style.css
+│   ├── micro/                  # Terminal editor
+│   │   ├── colorschemes/
+│   │   │   └── wisteria.micro
+│   │   ├── bindings.json
+│   │   └── settings.json
 │   ├── qt6ct/                  # Qt6 theming
 │   │   ├── colors/
-│   │   │   └── OneNordDark.conf
+│   │   │   └── w2isteria.conf
 │   │   └── qt6ct.conf
 │   ├── xdg-desktop-portal/     # Wayland portals
 │   │   └── mango-portals.conf
