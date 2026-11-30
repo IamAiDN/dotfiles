@@ -26,7 +26,7 @@
 | **Notifications** | [`dunst`](.config/dunst) | Minimalist notification daemon rules & Wisteria styling |
 | **Editor** | [`zed`](.config/zed) | Zed editor preferences and workspace settings |
 | **TUI Editor** | [`micro`](.config/micro) | Truecolor Wisteria colorscheme for the terminal editor |
-| **Qt Theming** | [`qt6ct`](.config/qt6ct) | Unified Qt6 appearance using the `wisteria` color palette |
+| **Qt Theming** | [`qt6ct`](.config/qt6ct) | Qt6 appearance using the `wisteria` color palette |
 | **Portals** | [`xdg-desktop-portal`](.config/xdg-desktop-portal) | Screen sharing, file pickers, and `wlr` portal integration |
 
 ---
