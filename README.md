@@ -26,6 +26,7 @@
 | **Notifications** | [`dunst`](.config/dunst) | Minimalist notification daemon rules & Wisteria styling |
 | **Editor** | [`zed`](.config/zed) | Zed editor preferences and workspace settings |
 | **TUI Editor** | [`micro`](.config/micro) | Truecolor Wisteria colorscheme for the terminal editor |
+| **Game Engine** | [`godot`](.config/godot) | Wisteria editor chrome + GDScript syntax theme (apply/revert scripts) |
 | **Qt Theming** | [`qt6ct`](.config/qt6ct) | Qt6 appearance using the `wisteria` color palette |
 | **Portals** | [`xdg-desktop-portal`](.config/xdg-desktop-portal) | Screen sharing, file pickers, and `wlr` portal integration |
 
@@ -63,6 +64,11 @@ dotfiles/
 │   │   └── config.jsonc
 │   ├── fuzzel/                 # App launcher
 │   │   └── fuzzel.ini
+│   ├── godot/                  # Godot editor theme
+│   │   ├── apply.sh
+│   │   ├── revert.sh
+│   │   └── text_editor_themes/
+│   │       └── wisteria.tet
 │   ├── kitty/                  # Terminal emulator
 │   │   └── kitty.conf
 │   ├── mango/                  # Wayland compositor
