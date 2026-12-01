@@ -34,8 +34,6 @@
 
 ## 🛠️ Fresh Install / Disaster Recovery
 
-If the machine goes belly up, rebuild the desktop with:
-
 ```bash
 git clone https://github.com/IamAiDN/dotfiles.git ~/dotfiles
 cd ~/dotfiles
