@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🥭 Arch + Mango Wayland Dotfiles
+# Arch + Mango Wayland Dotfiles
 
 **A cohesive, Wisteria-inspired Wayland desktop environment tailored for Arch Linux.**
 
@@ -14,7 +14,7 @@
 
 ---
 
-## 🧩 Stack Overview
+## Stack Overview
 
 | Component | Tool | Highlights & Notes |
 | :--- | :--- | :--- |
@@ -32,7 +32,7 @@
 
 ---
 
-## 🛠️ Fresh Install / Disaster Recovery
+## resh Install / Disaster Recovery
 
 ```bash
 git clone https://github.com/IamAiDN/dotfiles.git ~/dotfiles
@@ -63,7 +63,7 @@ Afterwards, adjust the machine-specific bits: monitor outputs in [`.config/mango
 
 ---
 
-## 🎨 Wisteria Palette
+## Wisteria Palette
 
 Canonical source: [`.config/zed/themes/wisteria.json`](.config/zed/themes/wisteria.json)
 
@@ -84,7 +84,7 @@ Canonical source: [`.config/zed/themes/wisteria.json`](.config/zed/themes/wister
 
 ---
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```text
 dotfiles/
