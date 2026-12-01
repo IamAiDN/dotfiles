@@ -32,6 +32,39 @@
 
 ---
 
+## 🛠️ Fresh Install / Disaster Recovery
+
+If the machine goes belly up, rebuild the desktop with:
+
+```bash
+git clone https://github.com/IamAiDN/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./install.sh --dry-run   # preview the changes
+./install.sh             # install packages + link configs
+```
+
+The script:
+
+- Installs the core packages from the official repos and `mangobar-git` from the AUR (bootstrapping `yay-bin` if no AUR helper is present).
+- Symlinks the tracked configs into `~/.config`, plus `~/.bashrc`, `~/.bash_profile`, `~/.gitconfig`, the KDE color scheme, and `~/Pictures/wp/wp.png`.
+- Keeps `~/.config/godot` a real directory (Godot writes editor settings there) and links the theme helpers into it.
+- Repoints `qt6ct` at the current `$HOME`.
+- Comments out `steam` / `discord` startup entries in `mango` when those apps are not installed (and restores them if they are).
+- Moves anything it replaces into `~/.dotfiles-backup/<timestamp>/`.
+
+| Flag | Effect |
+| :--- | :--- |
+| `--dry-run` | Print what would happen without changing anything |
+| `--no-packages` | Skip the pacman/AUR step; only deploy configs |
+| `-y`, `--yes` | Pass `--noconfirm` to pacman and the AUR helper |
+| `-h`, `--help` | Show usage |
+
+Afterwards, adjust the machine-specific bits: monitor outputs in [`.config/mango/monitors.conf`](.config/mango/monitors.conf), audio sink names in [`.config/mangobar/audio.sh`](.config/mangobar/audio.sh), and the Windows EFI entry in [`.config/mangobar/power-menu.sh`](.config/mangobar/power-menu.sh). Run `gh auth login` if you want `dotsync` to push.
+
+> Deliberately not installed: Steam, Discord, Godot, Zed, Firefox, and Dolphin. Install them separately if you want the full setup.
+
+---
+
 ## 🎨 Wisteria Palette
 
 Canonical source: [`.config/zed/themes/wisteria.json`](.config/zed/themes/wisteria.json)
