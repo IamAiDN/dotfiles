@@ -1,5 +1,5 @@
 {
-    "height": 28,
+    "height": 22,
     "layer": "top",
 
     "modules-left": ["workspaces", "layout"],
