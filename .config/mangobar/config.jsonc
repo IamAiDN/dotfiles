@@ -3,8 +3,8 @@
     "layer": "top",
 
     "modules-left": ["workspaces", "layout"],
-    "modules-center": ["clock#time"],
-    "modules-right": ["custom/headset", "custom/audio","custom/media" ,"custom/power"],
+    "modules-center": ["clock#time","custom/media"],
+    "modules-right": ["custom/headset", "custom/audio","custom/power"],
 
     "workspaces": {
         "on-click": "activate",
@@ -36,7 +36,7 @@
     },
 
     "custom/media": {
-      "exec": "timeout 1 playerctl metadata --format '{{artist}} - {{title}}' 2>/dev/null | cut -c1-36 || true",
+      "exec": "timeout 1 playerctl metadata --format ' | {{artist}} - {{title}}' 2>/dev/null | cut -c1-36 || true",
       "interval": 5,
       "on-click": "playerctl play-pause",
       "on-scroll-up": "playerctl next",
