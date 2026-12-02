@@ -36,7 +36,7 @@
     },
 
     "custom/media": {
-      "exec": "timeout 1 playerctl metadata --format ' | {{artist}} - {{title}}' 2>/dev/null | cut -c1-36 || true",
+      "exec": "timeout 1 playerctl metadata --format '{{artist}} - {{title}}' 2>/dev/null | cut -c1-36 || true",
       "interval": 5,
       "on-click": "playerctl play-pause",
       "on-scroll-up": "playerctl next",
