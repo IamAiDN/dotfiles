@@ -2,13 +2,13 @@
     "height": 22,
     "layer": "top",
 
-    "modules-left": ["workspaces", "layout"],
-    "modules-center": ["clock#time","custom/media"],
-    "modules-right": ["custom/headset", "custom/audio","custom/power"],
+    "modules-left": ["workspaces"],
+    "modules-center": ["clock#time", "custom/media"],
+    "modules-right": ["custom/headset", "custom/audio", "custom/power"],
 
     "workspaces": {
         "on-click": "activate",
-        "tag-names": ["●","●","●","●","●","●","●","●","●"]
+       "tag-names": ["◆", "◆", "◆", "◆", "◆", "◆", "◆", "◆", "◆"]
     },
 
     "clock#time": {
@@ -36,10 +36,10 @@
     },
 
     "custom/media": {
-      "exec": "timeout 1 playerctl metadata --format '{{artist}} - {{title}}' 2>/dev/null | cut -c1-36 || true",
-      "interval": 5,
-      "on-click": "playerctl play-pause",
-      "on-scroll-up": "playerctl next",
-      "on-scroll-down": "playerctl previous"
+        "exec": "timeout 1 playerctl metadata --format '{{artist}} - {{title}}' 2>/dev/null | cut -c1-36 || true",
+        "interval": 5,
+        "on-click": "playerctl play-pause",
+        "on-scroll-up": "playerctl next",
+        "on-scroll-down": "playerctl previous"
     }
 }
