@@ -1,15 +1,10 @@
-/* Wisteria palette
-   #181622 canvas   #221f30 elevated  #332e45 border
-   #6e6885 subtle   #e6e1f0 primary   #f5f1fb bright
-   #9d7cd8 keyword  #89b4fa function  #95c799 string
-   #dfb58e warning  #eb6f92 alert
-*/
-@define-color fg #e6e1f0;
-@define-color muted #6e6885;
+/* Wisteria palette */
+@define-color fg     #e6e1f0;
+@define-color bright #f5f1fb;
+@define-color muted  #6e6885;
 @define-color accent #9d7cd8;
 @define-color urgent #eb6f92;
 
-/* Text-only baseline: no pills, no padding */
 * {
     font-family: "OpenMono Nerd";
     font-size: 11px;
@@ -17,40 +12,64 @@
     letter-spacing: 0.5px;
     color: @fg;
     background: none;
-    margin: 0 10px;
+    border: none;
+    margin: 0;
     padding: 0;
 }
 
-/* Transparent bar surface */
 #bar {
     background: none;
-    margin: 0;
+    padding: 0 8px;
 }
 
-/* Workspaces as dots */
+/* Workspaces */
 #tags {
-    margin: 0 2px;
+    margin: 0 3px;
     color: @muted;
 }
+
+#custom-sep,
+#custom-sep1,
+#custom-sep2,
+#custom-sep3 {
+    color: @muted;
+    margin: 0 4px;
+    font-size: 14px;
+}
+
 
 #tags.occupied { color: @fg; }
 #tags.active   { color: @accent; }
 #tags.urgent   { color: @urgent; }
-#tags:hover    { color: @fg; }
+#tags:hover    { color: @bright; }
 
-/* Layout indicator */
-#layout {
-    color: @muted;
-    margin: 0 10px;
-}
-
-/* Clock */
+/* Center: Crisp bright clock + muted media */
 #clock {
-    margin: 0 10px;
+    color: @bright;
+    font-weight: bold;
+    margin: 0 8px;
 }
 
-/* Right-hand indicators */
-#custom-headset { margin: 0 10px; }
-#custom-audio   { margin: 0 10px; }
-#custom-power   { margin: 0 10px 0 4px; color: @muted; }
-#custom-media   { color: @muted; margin: 0 10px; }
+#custom-media {
+    color: @muted;
+    margin: 0 8px;
+}
+
+/* Right: Clean monochrome with hover feedback */
+#custom-headset { margin: 0 8px; }
+#custom-audio   { margin: 0 8px; }
+#custom-power   {
+	margin: 0 10px 0 8px;
+	font-size: 13px;
+	color: @muted;
+}
+
+#custom-headset:hover,
+#custom-audio:hover,
+#custom-media:hover {
+    color: @accent;
+}
+
+#custom-power:hover {
+    color: @urgent;
+}

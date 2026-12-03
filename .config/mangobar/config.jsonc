@@ -4,16 +4,21 @@
 
     "modules-left": ["workspaces"],
     "modules-center": ["clock#time", "custom/media"],
-    "modules-right": ["custom/headset", "custom/audio", "custom/power"],
+    "modules-right": ["custom/headset", "custom/sep", "custom/audio", "custom/sep", "custom/power"],
 
     "workspaces": {
         "on-click": "activate",
-       "tag-names": ["◆", "◆", "◆", "◆", "◆", "◆", "◆", "◆", "◆"]
+        "tag-names": ["◆", "◆", "◆", "◆", "◆", "◆", "◆", "◆", "◆"]
     },
 
     "clock#time": {
-        "format": " %H:%M",
-        "format-alt": " %a %d %b"
+        "format": "%H:%M",
+        "format-alt": "%a %d %b"
+    },
+
+    "custom/sep": {
+        "format": "◇",
+        "tooltip": false
     },
 
     "custom/audio": {
@@ -36,10 +41,12 @@
     },
 
     "custom/media": {
-        "exec": "timeout 1 playerctl metadata --format '{{artist}} - {{title}}' 2>/dev/null | cut -c1-36 || true",
+        "exec": "track=$(timeout 1 playerctl metadata --format '{{artist}} - {{title}}' 2>/dev/null | cut -c1-34); [ -n \"$track\" ] && printf '◆  %-5s' \"$track\"",
         "interval": 5,
         "on-click": "playerctl play-pause",
         "on-scroll-up": "playerctl next",
         "on-scroll-down": "playerctl previous"
     }
+
+
 }
