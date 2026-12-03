@@ -287,6 +287,9 @@ LINKS=(
 	.config/mangobar
 	.config/micro
 	.config/qt6ct
+	.config/gtk-3.0
+	.config/gtk-4.0
+	.config/fontconfig
 	.config/xdg-desktop-portal
 	.config/xdg-desktop-portal-wlr
 	.config/zed

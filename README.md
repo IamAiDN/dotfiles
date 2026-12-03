@@ -93,6 +93,8 @@ dotfiles/
 │   │   └── dunstrc
 │   ├── fastfetch/              # System info fetch
 │   │   └── config.jsonc
+│   ├── fontconfig/				# Font configuration
+│   │   └── fonts.conf
 │   ├── fuzzel/                 # App launcher
 │   │   └── fuzzel.ini
 │   ├── godot/                  # Godot editor theme
@@ -100,6 +102,10 @@ dotfiles/
 │   │   ├── revert.sh
 │   │   └── text_editor_themes/
 │   │       └── wisteria.tet
+│   ├── gtk-3.0/				# GTK 3 application theming
+│   │   └── settings.ini		
+│   ├── gtk-4.0/				# GTK 4 application theming
+│   │   └── gtk.css				
 │   ├── kitty/                  # Terminal emulator
 │   │   └── kitty.conf
 │   ├── mango/                  # Wayland compositor
