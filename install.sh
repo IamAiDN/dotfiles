@@ -389,6 +389,8 @@ post_install() {
 		fi
 	fi
 
+	command -v gsettings >/dev/null 2&1 && gsettings set org.gnome.desktop.interface font-name 'OpenMono Nerd 12'
+
 	if compgen -G "$HOME/.config/godot/editor_settings-4.*.tres" >/dev/null; then
 		if [ -x "$HOME/.config/godot/apply.sh" ]; then
 			run "$HOME/.config/godot/apply.sh" || warn "Could not apply the Godot theme; open Godot once, close it, then run ~/.config/godot/apply.sh."
