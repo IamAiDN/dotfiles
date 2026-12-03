@@ -8,7 +8,7 @@
     notification_limit = 5
 
     ### Appearance (Wisteria) ###
-    font = "OpenMono Nerd 12"
+    font = "OpenMono Nerd 10"
     line_height = 2
     format = "<b>%s</b>\n%b"
     alignment = left
