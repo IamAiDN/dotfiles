@@ -4,7 +4,7 @@
 
     "modules-left": ["workspaces"],
     "modules-center": ["clock#time", "custom/media"],
-    "modules-right": ["custom/headset", "custom/sep", "custom/audio", "custom/sep", "custom/power"],
+    "modules-right": ["custom/controller", "custom/sep-controller", "custom/headset", "custom/sep-headset", "custom/audio", "custom/sep", "custom/timeline", "custom/sep", "custom/power"],
 
     "workspaces": {
         "on-click": "activate",
@@ -35,6 +35,11 @@
         "on-click": "~/.config/mangobar/power-menu.sh"
     },
 
+    "custom/controller": {
+        "exec": "~/.config/mangobar/controller-battery.sh",
+        "interval": 15
+    },
+
     "custom/headset": {
         "exec": "~/.config/mangobar/headset-battery.sh",
         "interval": 15
@@ -46,7 +51,20 @@
         "on-click": "playerctl play-pause",
         "on-scroll-up": "playerctl next",
         "on-scroll-down": "playerctl previous"
+    },
+
+    "custom/timeline": {
+    	"format": "󰃭",
+    	"on-click": "kitty --directory=/home/aidn/Projects/timeline python3 tl.py"
+    },
+
+    "custom/sep-controller": {
+        "exec": "~/.config/mangobar/batter-sep.sh controller",
+        "interval": 15
+    },
+
+    "custom/sep-headset": {
+        "exec": "~/.config/mangobar/batter-sep.sh headset",
+        "interval": 15
     }
-
-
 }

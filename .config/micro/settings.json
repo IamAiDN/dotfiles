@@ -3,5 +3,6 @@
 	"truecolor": "on",
 	"hlsearch": true,
 	"matchbracestyle": "highlight",
-	"hltrailingws": true
+	"hltrailingws": true,
+	"lsp.server": "rust-analyzer"
 }

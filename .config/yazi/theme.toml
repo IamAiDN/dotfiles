@@ -1,0 +1,205 @@
+# Wisteria theme for Yazi (matched to Zed Wisteria palette)
+
+[mgr]
+cwd = { fg = "#89b4fa", bold = true }
+
+# Hovered file
+hovered         = { fg = "#181622", bg = "#9d7cd8", bold = true }
+preview_hovered = { underline = true }
+
+# Find & selection markers
+find_keyword  = { fg = "#dfb58e", bold = true, italic = true }
+find_position = { fg = "#9d7cd8", bg = "reset", bold = true }
+marker_copied   = { fg = "#95c799", bg = "#95c799" }
+marker_cut      = { fg = "#eb6f92", bg = "#eb6f92" }
+marker_marked   = { fg = "#9d7cd8", bg = "#9d7cd8" }
+marker_selected = { fg = "#89b4fa", bg = "#89b4fa" }
+
+# Borders & tabs
+border_symbol = "│"
+border_style  = { fg = "#332e45" }
+tab_active    = { fg = "#181622", bg = "#9d7cd8", bold = true }
+tab_inactive  = { fg = "#c9c3d6", bg = "#221f30" }
+tab_width     = 1
+
+# Count indicators
+count_copied   = { fg = "#181622", bg = "#95c799" }
+count_cut      = { fg = "#181622", bg = "#eb6f92" }
+count_selected = { fg = "#181622", bg = "#89b4fa" }
+
+[mode]
+normal_main = { fg = "#181622", bg = "#9d7cd8", bold = true }
+normal_alt  = { fg = "#e6e1f0", bg = "#221f30" }
+
+select_main = { fg = "#181622", bg = "#89b4fa", bold = true }
+select_alt  = { fg = "#e6e1f0", bg = "#221f30" }
+
+unset_main  = { fg = "#181622", bg = "#eb6f92", bold = true }
+unset_alt   = { fg = "#e6e1f0", bg = "#221f30" }
+
+[status]
+overall   = { fg = "#c9c3d6", bg = "#181622" }
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+# Permissions
+perm_type  = { fg = "#89b4fa" }
+perm_read  = { fg = "#dfb58e" }
+perm_write = { fg = "#eb6f92" }
+perm_exec  = { fg = "#95c799" }
+perm_sep   = { fg = "#6e6885" }
+
+# Progress bar
+progress_label  = { fg = "#e6e1f0", bold = true }
+progress_normal = { fg = "#9d7cd8", bg = "#221f30" }
+progress_error  = { fg = "#eb6f92", bg = "#221f30" }
+
+[which]
+cols            = 3
+mask            = { bg = "#181622" }
+cand            = { fg = "#8fc4c0" }
+rest            = { fg = "#6e6885" }
+desc            = { fg = "#c9c3d6" }
+separator       = "  "
+separator_style = { fg = "#6e6885" }
+
+[confirm]
+border     = { fg = "#9d7cd8" }
+title      = { fg = "#9d7cd8", bold = true }
+content    = { fg = "#e6e1f0" }
+list       = { fg = "#c9c3d6" }
+btn_yes    = { fg = "#181622", bg = "#95c799", bold = true }
+btn_no     = { fg = "#181622", bg = "#eb6f92", bold = true }
+btn_labels = [ "  [Y]es  ", "  (N)o  " ]
+
+[spot]
+border   = { fg = "#9d7cd8" }
+title    = { fg = "#9d7cd8", bold = true }
+tbl_col  = { fg = "#89b4fa" }
+tbl_cell = { fg = "#e6e1f0", bg = "#221f30" }
+
+[notify]
+title_info  = { fg = "#8fc4c0" }
+title_warn  = { fg = "#dfb58e" }
+title_error = { fg = "#eb6f92" }
+
+[pick]
+border   = { fg = "#9d7cd8" }
+active   = { fg = "#9d7cd8", bold = true }
+inactive = { fg = "#c9c3d6" }
+
+[input]
+border   = { fg = "#9d7cd8" }
+title    = { fg = "#9d7cd8" }
+value    = { fg = "#e6e1f0" }
+selected = { bg = "#2d2940" }
+
+[cmp]
+border   = { fg = "#9d7cd8" }
+active   = { fg = "#181622", bg = "#9d7cd8", bold = true }
+inactive = { fg = "#e6e1f0" }
+
+[tasks]
+border  = { fg = "#9d7cd8" }
+title   = { fg = "#9d7cd8", bold = true }
+hovered = { fg = "#181622", bg = "#9d7cd8" }
+
+[help]
+on      = { fg = "#8fc4c0" }
+run     = { fg = "#9d7cd8" }
+desc    = { fg = "#c9c3d6" }
+hovered = { fg = "#181622", bg = "#9d7cd8", bold = true }
+footer  = { fg = "#6e6885", bg = "#221f30" }
+
+[filetype]
+rules = [
+  # Directories
+  { url = "*/", fg = "#9d7cd8", bold = true },
+
+  # Symlinks
+  { mime = "inode/symlink", fg = "#8fc4c0", italic = true },
+
+  # Media
+  { mime = "image/*", fg = "#dfb58e" },
+  { mime = "{audio,video}/*", fg = "#89b4fa" },
+
+  # Archives
+  { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,x-arj,cab}", fg = "#eb6f92" },
+
+  # Documents
+  { mime = "application/{pdf,doc,rtf}", fg = "#95c799" },
+
+  # Broken symlinks / special files
+  { url = "*", is = "orphan", fg = "#eb6f92", bold = true },
+  { url = "*", is = "exec",   fg = "#95c799" },
+
+  # Fallback regular files
+  { url = "*", fg = "#e6e1f0" },
+]
+
+[icon]
+prepend_dirs = [
+  { name = ".config",    text = "", fg = "#8fc4c0" },
+  { name = ".git",       text = "", fg = "#eb6f92" },
+  { name = ".local",     text = "", fg = "#8fc4c0" },
+  { name = "Desktop",    text = "", fg = "#89b4fa" },
+  { name = "Documents",  text = "", fg = "#89b4fa" },
+  { name = "Downloads",  text = "", fg = "#95c799" },
+  { name = "Music",      text = "", fg = "#9d7cd8" },
+  { name = "Pictures",   text = "", fg = "#dfb58e" },
+  { name = "Public",     text = "", fg = "#8fc4c0" },
+  { name = "Templates",  text = "", fg = "#c9c3d6" },
+  { name = "Videos",     text = "", fg = "#89b4fa" },
+  { name = "dotfiles",   text = "", fg = "#9d7cd8" },
+]
+
+prepend_conds = [
+  { if = "dir",     text = "", fg = "#9d7cd8" },
+  { if = "exec",    text = "", fg = "#95c799" },
+  { if = "link",    text = "", fg = "#8fc4c0" },
+  { if = "orphan",  text = "", fg = "#eb6f92" },
+  { if = "dummy",   text = "", fg = "#eb6f92" },
+  { if = "block",   text = "", fg = "#dfb58e" },
+  { if = "char",    text = "", fg = "#dfb58e" },
+  { if = "fifo",    text = "", fg = "#8fc4c0" },
+  { if = "sock",    text = "", fg = "#8fc4c0" },
+  { if = "sticky",  text = "", fg = "#dfb58e" },
+]
+
+prepend_files = [
+  { name = ".bashrc",        text = "", fg = "#9d7cd8" },
+  { name = ".bash_profile",  text = "", fg = "#9d7cd8" },
+  { name = ".gitconfig",     text = "", fg = "#eb6f92" },
+  { name = ".gitignore",     text = "", fg = "#eb6f92" },
+  { name = "install.sh",     text = "", fg = "#95c799" },
+]
+
+prepend_exts = [
+  # Code & Configs
+  { name = "lua",   text = "", fg = "#89b4fa" },
+  { name = "py",    text = "", fg = "#89b4fa" },
+  { name = "rs",    text = "", fg = "#dfb58e" },
+  { name = "sh",    text = "", fg = "#95c799" },
+  { name = "toml",  text = "", fg = "#9d7cd8" },
+  { name = "json",  text = "", fg = "#dfb58e" },
+  { name = "yaml",  text = "", fg = "#9d7cd8" },
+  { name = "yml",   text = "", fg = "#9d7cd8" },
+  { name = "conf",  text = "", fg = "#8fc4c0" },
+  { name = "md",    text = "", fg = "#89b4fa" },
+  { name = "txt",   text = "", fg = "#c9c3d6" },
+  { name = "gd",    text = "", fg = "#89b4fa" },
+  { name = "tscn",  text = "", fg = "#9d7cd8" },
+  { name = "tres",  text = "", fg = "#8fc4c0" },
+
+  # Media & Archives
+  { name = "png",   text = "", fg = "#dfb58e" },
+  { name = "jpg",   text = "", fg = "#dfb58e" },
+  { name = "jpeg",  text = "", fg = "#dfb58e" },
+  { name = "webp",  text = "", fg = "#dfb58e" },
+  { name = "mp4",   text = "", fg = "#89b4fa" },
+  { name = "mp3",   text = "", fg = "#9d7cd8" },
+  { name = "zip",   text = "", fg = "#eb6f92" },
+  { name = "tar",   text = "", fg = "#eb6f92" },
+  { name = "gz",    text = "", fg = "#eb6f92" },
+  { name = "zst",   text = "", fg = "#eb6f92" },
+]

@@ -161,7 +161,7 @@ PACMAN_PACKAGES=(
 	efibootmgr solaar upower bluez bluez-utils libnotify
 
 	# Small utilities used by the configs
-	micro fastfetch github-cli
+	micro fastfetch github-cli yazi
 )
 
 AUR_PACKAGES=(
@@ -292,6 +292,7 @@ LINKS=(
 	.config/fontconfig
 	.config/xdg-desktop-portal
 	.config/xdg-desktop-portal-wlr
+	.config/yazi
 	.config/zed
 	.local/share/color-schemes/Wisteria.colors
 )

@@ -29,6 +29,8 @@
 }
 
 #custom-sep,
+#custom-sep-controller,
+#custom-sep-headset,
 #custom-sep1,
 #custom-sep2,
 #custom-sep3 {
@@ -56,14 +58,17 @@
 }
 
 /* Right: Clean monochrome with hover feedback */
+#custom-controller { margin: 0 8px; }
 #custom-headset { margin: 0 8px; }
 #custom-audio   { margin: 0 8px; }
+#custom-timeline { margin: 0 8px; color: @muted;}
 #custom-power   {
 	margin: 0 10px 0 8px;
 	font-size: 13px;
 	color: @muted;
 }
 
+#custom-controller:hover,
 #custom-headset:hover,
 #custom-audio:hover,
 #custom-media:hover {
