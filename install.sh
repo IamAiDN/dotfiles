@@ -475,7 +475,7 @@ summary() {
 	printf '  - Log out and pick Mango from your login manager, or start it from a TTY.\n'
 	printf '  - Review ~/.config/mango/monitors.conf (outputs and layout are machine-specific).\n'
 	printf '  - Review ~/.config/mangobar/audio.sh (audio sink names are machine-specific).\n'
-	printf '  - Review ~/.config/mangobar/power-menu.sh (Windows EFI entry is machine-specific).\n'
+	printf '  - Make sure efibootmgr lists a "Windows Boot Manager" entry (the power menu finds it by label).\n'
 	printf '  - Run "gh auth login" if you want the dotsync shell function to push.\n'
 }
 

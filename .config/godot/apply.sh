@@ -37,7 +37,7 @@ text = open(path).read()
 
 values = {
     "interface/theme/color_preset": '"Custom"',
-    "interface/theme/base_color": "Color(0.133333, 0.121569, 0.188235, 1)",
+    "interface/theme/base_color": "Color(0.125490, 0.113725, 0.180392, 1)",
     "interface/theme/accent_color": "Color(0.615686, 0.486275, 0.847059, 1)",
     "interface/theme/contrast": "0.2",
     "interface/theme/custom_theme": '""',

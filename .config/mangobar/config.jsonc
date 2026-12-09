@@ -4,7 +4,7 @@
 
     "modules-left": ["workspaces"],
     "modules-center": ["clock#time"],
-    "modules-right": ["custom/media","custom/audio", "custom/power"],
+    "modules-right": ["custom/media","custom/audio", "custom/devices", "custom/power"],
 
     "workspaces": {
         "on-click": "activate",
@@ -14,11 +14,6 @@
     "clock#time": {
         "format": "[%H:%M]",
         "format-alt": "[%a %d %b]"
-    },
-
-    "custom/sep": {
-        "format": "/",
-        "tooltip": false
     },
 
     "custom/audio": {
@@ -36,14 +31,12 @@
     	"on-click": "~/.config/mangobar/power-menu.sh"
 	},
 
-    "custom/controller": {
-        "exec": "~/.config/mangobar/controller-battery.sh",
-        "interval": 15
-    },
-
-    "custom/headset": {
-        "exec": "~/.config/mangobar/headset-battery.sh",
-        "interval": 15
+    "custom/devices": {
+        "exec": "~/.config/mangobar/devices.sh status",
+        "interval": 2,
+        "signal": 5,
+        "format": "[{}]",
+        "on-click": "~/.config/mangobar/devices.sh toggle"
     },
 
     "custom/media": {

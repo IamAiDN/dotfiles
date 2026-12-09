@@ -32,7 +32,7 @@ text-editor themes alone.
 | Setting | Value |
 | :--- | :--- |
 | `interface/theme/color_preset` | `Custom` |
-| `interface/theme/base_color` | `#221f30` (surface) |
+| `interface/theme/base_color` | `#201d2e` (surface) |
 | `interface/theme/accent_color` | `#9d7cd8` |
 | `interface/theme/contrast` | `0.2` |
 | `interface/theme/custom_theme` | empty (no `.tres` needed) |
@@ -41,8 +41,8 @@ text-editor themes alone.
 Godot derives the full chrome ramp from `base_color` + `accent_color`, so no
 fragile `.tres` is shipped. `base_color` is the **surface** swatch, not the
 background: Godot darkens that into dock/tab panels, which then land on
-`#181622` (the canonical background). The script editor background is pinned
-to `#181622` by the `.tet`. The syntax colors live in
+`#131120` (the canonical background). The script editor background is pinned
+to `#131120` by the `.tet`. The syntax colors live in
 [`text_editor_themes/wisteria.tet`](text_editor_themes/wisteria.tet).
 
 ## Manual alternative
@@ -50,7 +50,7 @@ to `#181622` by the `.tet`. The syntax colors live in
 In the editor: **Editor → Editor Settings → Interface → Theme** →
 
 1. Set **Color Preset** to `Custom`.
-2. Set **Base Color** to `#221f30`, **Accent Color** to `#9d7cd8`.
+2. Set **Base Color** to `#201d2e`, **Accent Color** to `#9d7cd8`.
 3. Set **Contrast** to `0.2`.
 
 Then **Text Editor → Theme → Color Theme** → `wisteria`.
