@@ -8,8 +8,7 @@
 ![Display](https://img.shields.io/badge/Display-Wayland-FFBC00?style=for-the-badge&logo=wayland&logoColor=black)
 ![Theme](https://img.shields.io/badge/Palette-Wisteria-9D7CD8?style=for-the-badge)
 
-<!-- Drop a screenshot of your desktop here! -->
-![My Mango rice](rice1.png)
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/350b84af-8898-4559-84f1-0d9d66fb26ba" />
 </div>
 
 ---
