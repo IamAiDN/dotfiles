@@ -283,6 +283,7 @@ LINKS=(
 	.config/fastfetch
 	.config/fuzzel
 	.config/kitty
+	.config/luciole
 	.config/mango
 	.config/mangobar
 	.config/micro
@@ -318,6 +319,60 @@ deploy_godot() {
 	link_item ".config/godot/text_editor_themes"
 }
 
+# Papirus bakes its folder colour into the SVGs, so it cannot follow
+# colors.toml. Build a small user theme that inherits Papirus-Dark and only
+# overrides the folder icons, recoloured to the Wisteria accent.
+deploy_wisteria_icons() {
+	local src="/usr/share/icons/Papirus-Dark"
+	local dest="$HOME/.local/share/icons/Papirus-Dark-Wisteria"
+	local names="folder inode-directory folder-documents folder-download
+		folder-music folder-pictures folder-publicshare folder-remote
+		folder-templates folder-videos user-home user-desktop"
+	local sizes="16x16 22x22 24x24 32x32 48x48 64x64 96x96 128x128"
+
+	if [ ! -d "$src" ]; then
+		warn "Papirus-Dark not installed; skipping Wisteria folder icons."
+		return
+	fi
+
+	log "Generating Wisteria folder icons from Papirus-Dark"
+	if [ "$DRY_RUN" -eq 1 ]; then
+		printf '  [dry-run] build %s\n' "$dest"
+		return
+	fi
+
+	rm -rf "$dest"
+	local size name file source pixels dirs=""
+	for size in $sizes; do
+		mkdir -p "$dest/$size/places"
+		dirs="${dirs:+$dirs,}$size/places"
+		for name in $names; do
+			file="$(readlink -f "$src/$size/places/$name.svg" 2>/dev/null || true)"
+			[ -f "$file" ] || continue
+			sed -e 's/#5294e2/#9d7cd8/gI' \
+				-e 's/#4877b1/#7d60ad/gI' \
+				-e 's/#1d344f/#3b2a63/gI' \
+				"$file" > "$dest/$size/places/$name.svg"
+		done
+	done
+
+	{
+		printf '[Icon Theme]\n'
+		printf 'Name=Papirus-Dark-Wisteria\n'
+		printf 'Comment=Wisteria folder colours on top of Papirus-Dark\n'
+		printf 'Inherits=Papirus-Dark\n'
+		printf 'FollowsColorScheme=true\n\n'
+		printf 'Directories=%s\n' "$dirs"
+		for size in $sizes; do
+			pixels="${size%x*}"
+			printf '\n[%s/places]\nSize=%s\nType=Fixed\nContext=Places\n' \
+				"$size" "$pixels"
+		done
+	} > "$dest/index.theme"
+
+	ok "$dest"
+}
+
 deploy_dotfiles() {
 	log "Linking dotfiles into $HOME"
 
@@ -327,6 +382,7 @@ deploy_dotfiles() {
 	done
 
 	deploy_godot
+	deploy_wisteria_icons
 
 	log "Linking wallpaper"
 	link_path "$REPO/wp.png" "$HOME/Pictures/wp/wp.png"
@@ -391,6 +447,7 @@ post_install() {
 	fi
 
 	command -v gsettings >/dev/null 2>&1 && gsettings set org.gnome.desktop.interface font-name 'OpenMono Nerd 12'
+	command -v gsettings >/dev/null 2>&1 && gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark-Wisteria'
 
 	if compgen -G "$HOME/.config/godot/editor_settings-4.*.tres" >/dev/null; then
 		if [ -x "$HOME/.config/godot/apply.sh" ]; then

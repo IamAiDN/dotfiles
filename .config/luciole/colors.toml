@@ -1,0 +1,74 @@
+# Wisteria palette for Luciole.
+# Source of truth: ~/dotfiles/.config/zed/themes/wisteria.json
+# Roles: primary = accent, secondary = periwinkle, tertiary = teal.
+# Surface ladder: #131120 -> #181622 -> #201d2e -> #292538 -> #342f47
+
+[colors]
+primary = "#9d7cd8"
+on_primary = "#131120"
+primary_container = "#342f47"
+on_primary_container = "#bb9ee6"
+
+secondary = "#8f9fe8"
+on_secondary = "#131120"
+secondary_container = "#292538"
+on_secondary_container = "#b7b0c7"
+
+tertiary = "#7fc6c2"
+on_tertiary = "#131120"
+tertiary_container = "#6c9996"
+on_tertiary_container = "#131120"
+
+error = "#eb6f92"
+on_error = "#131120"
+error_container = "#b25670"
+on_error_container = "#131120"
+
+surface = "#131120"
+surface_container_low = "#181622"
+surface_container = "#201d2e"
+surface_container_high = "#292538"
+surface_container_highest = "#342f47"
+on_surface = "#e8e3f2"
+on_surface_variant = "#b7b0c7"
+
+outline_variant = "#3d3752"
+hover = "#292538"
+on_hover = "#e8e3f2"
+shadow = "#000000"
+scrim = "#000000"
+
+[dark]
+primary = "#9d7cd8"
+on_primary = "#131120"
+primary_container = "#342f47"
+on_primary_container = "#bb9ee6"
+
+secondary = "#8f9fe8"
+on_secondary = "#131120"
+secondary_container = "#292538"
+on_secondary_container = "#b7b0c7"
+
+tertiary = "#7fc6c2"
+on_tertiary = "#131120"
+tertiary_container = "#6c9996"
+on_tertiary_container = "#131120"
+
+error = "#eb6f92"
+on_error = "#131120"
+error_container = "#b25670"
+on_error_container = "#131120"
+
+surface = "#131120"
+surface_container_low = "#181622"
+surface_container = "#201d2e"
+surface_container_high = "#292538"
+surface_container_highest = "#342f47"
+on_surface = "#e8e3f2"
+on_surface_variant = "#b7b0c7"
+
+outline_variant = "#3d3752"
+hover = "#292538"
+on_hover = "#e8e3f2"
+shadow = "#000000"
+scrim = "#000000"
