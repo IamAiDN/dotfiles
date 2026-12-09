@@ -8,7 +8,7 @@
         },
         "color": {
             "1": "#9d7cd8",  // Wisteria accent
-            "2": "#89b4fa"   // Wisteria blue detail
+            "2": "#8f9fe8"   // Wisteria blue detail
         }
     },
     "display": {
@@ -24,29 +24,29 @@
         {
             "type": "custom", // HardwareStart
             // {#1} is equivalent to `\u001b[1m`. {#} is equivalent to `\u001b[m`
-            "format": "{##6e6885}┌{$1} Hardware {$1}{$1}┐{#}"
+            "format": "{##8b84a3}┌{$1} Hardware {$1}{$1}┐{#}"
         },
         {
             "key": "CPU",
             "type": "cpu",
             "showPeCoreCount": true,
-            "keyColor": "#dfb58e"
+            "keyColor": "#e2b58d"
         },
         {
             "key": "GPU",
             "type": "gpu",
-            "keyColor": "#95c799"
+            "keyColor": "#9ccf9f"
         },
         {
             "key": "Display",
             "type": "display",
-            "keyColor": "#8fc4c0"
+            "keyColor": "#7fc6c2"
         },
         {
             "key": "Disk",
             "type": "disk",
             "folders": "/home",
-            "keyColor": "#89b4fa"
+            "keyColor": "#8f9fe8"
         },
         {
             "key": "Memory",
@@ -60,22 +60,22 @@
         },
         {
             "type": "custom", // InformationEnd
-            "format": "{##6e6885}└{$1}────────────────────────{$1}┘{#}"
+            "format": "{##8b84a3}└{$1}────────────────────────{$1}┘{#}"
         },
         {
             "type": "custom", // SoftwareStart
             // {#1} is equivalent to `\u001b[1m`. {#} is equivalent to `\u001b[m`
-            "format": "{##6e6885}┌{$1} Software {$1}{$1}┐{#}"
+            "format": "{##8b84a3}┌{$1} Software {$1}{$1}┐{#}"
         },
         {
             "key": "OS",
             "type": "os",
-            "keyColor": "#dfb58e"
+            "keyColor": "#e2b58d"
         },
         {
             "key": "Kernel",
             "type": "kernel",
-            "keyColor": "#dfb58e"
+            "keyColor": "#e2b58d"
         },
         {
             "key": "DM",
@@ -90,36 +90,36 @@
         {
             "key": "WM",
             "type": "wm",
-            "keyColor": "#95c799"
+            "keyColor": "#9ccf9f"
         },
         {
             "key": "Theme",
             "type": "theme",
-            "keyColor": "#95c799"
+            "keyColor": "#9ccf9f"
         },
         {
             "key": "Icons",
             "type": "icons",
-            "keyColor": "#8fc4c0"
+            "keyColor": "#7fc6c2"
         },
         {
             "key": "Font",
             "type": "terminalfont",
-            "keyColor": "#89b4fa"
+            "keyColor": "#8f9fe8"
         },
         {
             "key": "Terminal",
             "type": "terminal",
-            "keyColor": "#89b4fa"
+            "keyColor": "#8f9fe8"
         },
         {
             "key": "Shell",
             "type": "shell",
-            "keyColor": "#89b4fa"
+            "keyColor": "#8f9fe8"
         },
         {
             "type": "custom", // InformationEnd
-            "format": "{##6e6885}└{$1}────────────────────────{$1}┘{#}"
+            "format": "{##8b84a3}└{$1}────────────────────────{$1}┘{#}"
         }
     ]
 }

@@ -17,7 +17,7 @@
     horizontal_padding = 14
     text_icon_padding = 12
     frame_width = 1
-    frame_color = "#332e45"
+    frame_color = "#3d3752"
     separator_height = 2
     separator_color = frame
     corner_radius = 6
@@ -37,7 +37,7 @@
     progress_bar_min_width = 150
     progress_bar_max_width = 300
     progress_bar_corner_radius = 3
-    highlight = "#89b4fa"
+    highlight = "#8f9fe8"
 
     ### Behavior & Mouse ###
     idle_threshold = 0
@@ -52,19 +52,19 @@
     mouse_right_click = close_all
 
 [urgency_low]
-    background = "#181622"
-    foreground = "#c9c3d6"
-    frame_color = "#332e45"
+    background = "#131120"
+    foreground = "#b7b0c7"
+    frame_color = "#3d3752"
     timeout = 4
 
 [urgency_normal]
-    background = "#181622D9"
-    foreground = "#e6e1f0"
+    background = "#131120D9"
+    foreground = "#e8e3f2"
     frame_color = "#9d7cd8"
     timeout = 6
 
 [urgency_critical]
-    background = "#181622"
-    foreground = "#e6e1f0"
+    background = "#131120"
+    foreground = "#e8e3f2"
     frame_color = "#eb6f92"
     timeout = 0

@@ -45,38 +45,17 @@ case "${1:-status}" in
             pactl move-sink-input "$id" "$target"
         done < <(pactl list short sink-inputs | awk '{print $1}')
         ;;
+
     status)
         vol_line="$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null)"
-        [ -z "$vol_line" ] && { echo "󰖁 n/a"; exit 0; }
+        [ -z "$vol_line" ] && { echo " n/a"; exit 0; }
 
         vol_pct="$(awk '{ printf "%d", $2 * 100 + 0.5 }' <<< "$vol_line")"
-        muted=0
-        grep -q "MUTED" <<< "$vol_line" && muted=1
-
-        current="$(pactl get-default-sink)"
-        case "$current" in
-            "$HEADSET_SINK")
-                dev_label="󰋋 Headset"
-                ;;
-            "$MONITOR_SINK")
-                dev_label="󰍹 Monitor"
-                ;;
-            *)
-                dev_label="󰓃 Other"
-                ;;
-        esac
-
-        if [ "$muted" -eq 1 ]; then
-            echo "󰝟 ${vol_pct}% · $dev_label"
+        if grep -q "MUTED" <<< "$vol_line"; then
+            echo " 󰖁  ${vol_pct}%"
         else
-            if [ "$vol_pct" -eq 0 ]; then
-                icon="󰕿"
-            elif [ "$vol_pct" -lt 50 ]; then
-                icon="󰖀"
-            else
-                icon="󰕾"
-            fi
-            echo "$icon ${vol_pct}% · $dev_label"
+            echo " 󰕾 ${vol_pct}%"
         fi
         ;;
+
 esac

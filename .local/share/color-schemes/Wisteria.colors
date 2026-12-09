@@ -1,8 +1,8 @@
 # Wisteria color scheme for KDE apps (Dolphin)
 # Palette derived from ~/dotfiles/.config/zed/themes/wisteria.json
-# bg #181622  surface #221f30  border #332e45  muted #6e6885
-# text #e6e1f0  secondary #c9c3d6  accent #9d7cd8  blue #89b4fa
-# green #95c799  amber #dfb58e  red #eb6f92  teal #8fc4c0
+# bg #131120  surface #201d2e  border #3d3752  muted #8b84a3
+# text #e8e3f2  secondary #b7b0c7  accent #9d7cd8  blue #8f9fe8
+# green #9ccf9f  amber #e2b58d  red #eb6f92  teal #7fc6c2
 
 [ColorEffects:Disabled]
 Color=51,46,69

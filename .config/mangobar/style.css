@@ -1,31 +1,35 @@
 /* Wisteria palette */
-@define-color fg     #e6e1f0;
-@define-color bright #f5f1fb;
-@define-color muted  #6e6885;
+@define-color fg     #e8e3f2;
+@define-color bright #f7f3fc;
+@define-color muted  #8b84a3;
 @define-color accent #9d7cd8;
 @define-color urgent #eb6f92;
 
 * {
     font-family: "OpenMono Nerd";
-    font-size: 11px;
+    font-size: 12px;
     font-weight: normal;
     letter-spacing: 0.5px;
     color: @fg;
     background: none;
     border: none;
+    border-radius: 0;
     margin: 0;
     padding: 0;
 }
 
 #bar {
-    background: none;
-    padding: 0 8px;
+    background-color: #181622cc;
+    margin: 4px 8px;
+    border-radius: 0;
+    padding: 0 10px;
 }
 
 /* Workspaces */
 #tags {
     margin: 0 3px;
     color: @muted;
+    border-radius: 0;
 }
 
 #custom-sep,
@@ -39,11 +43,14 @@
     font-size: 14px;
 }
 
-
 #tags.occupied { color: @fg; }
-#tags.active   { color: @accent; }
+#tags.active   {
+    background-color: #9d7cd8;
+    color: #131120;
+    padding: 0 6px;
+    border-radius: 0;
+}
 #tags.urgent   { color: @urgent; }
-#tags:hover    { color: @bright; }
 
 /* Center: Crisp bright clock + muted media */
 #clock {
@@ -60,21 +67,13 @@
 /* Right: Clean monochrome with hover feedback */
 #custom-controller { margin: 0 8px; }
 #custom-headset { margin: 0 8px; }
-#custom-audio   { margin: 0 8px; }
-#custom-timeline { margin: 0 8px; color: @muted;}
-#custom-power   {
-	margin: 0 10px 0 8px;
-	font-size: 13px;
+#custom-audio   {
+	margin: 0 8px;
+	font-size: 14px;
 	color: @muted;
 }
-
-#custom-controller:hover,
-#custom-headset:hover,
-#custom-audio:hover,
-#custom-media:hover {
-    color: @accent;
-}
-
-#custom-power:hover {
-    color: @urgent;
+#custom-power   {
+    margin: 0 10px 0 8px;
+    font-size: 13px;
+    color: @muted;
 }
