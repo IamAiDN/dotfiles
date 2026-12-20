@@ -18,6 +18,7 @@
 | Component | Tool | Highlights & Notes |
 | :--- | :--- | :--- |
 | **Compositor** | [`mango`](.config/mango) | Modular setup (`config`, `appearance`, `input`, `keybinds`, `monitors`) |
+| **Alternate Compositor** | [`hypr`](.config/hypr) | Hyprland Lua config mirroring the Mango setup: same keybinds, Wisteria styling, per-monitor tags and window rules |
 | **Status Bar** | [`mangobar`](.config/mangobar) | Wisteria bar with workspaces, clock, media, interactive audio, a controller/headset battery pill, & power menu |
 | **Wallpaper** | `swaybg` | Lightweight Wayland background daemon spawned via `mango` (`exec_once`) |
 | **Terminal** | [`kitty`](.config/kitty) | GPU-accelerated terminal styling & font configuration |
@@ -64,7 +65,7 @@ The script:
 | `-y`, `--yes` | Pass `--noconfirm` to pacman and the AUR helper |
 | `-h`, `--help` | Show usage |
 
-Afterwards, adjust the machine-specific bits: monitor outputs in [`.config/mango/monitors.conf`](.config/mango/monitors.conf) and audio sink names in [`.config/mangobar/audio.sh`](.config/mangobar/audio.sh). Make sure `efibootmgr` lists a `Windows Boot Manager` entry — the power menu finds it by label, so nothing needs hardcoding. Run `gh auth login` if you want `dotsync` to push.
+Afterwards, adjust the machine-specific bits: monitor outputs in [`.config/mango/monitors.conf`](.config/mango/monitors.conf) (and [`.config/hypr/monitors.lua`](.config/hypr/monitors.lua) if you use the Hyprland config) and audio sink names in [`.config/mangobar/audio.sh`](.config/mangobar/audio.sh). Make sure `efibootmgr` lists a `Windows Boot Manager` entry — the power menu finds it by label, so nothing needs hardcoding. Run `gh auth login` if you want `dotsync` to push.
 
 > Deliberately not installed: Steam, Discord, Godot, Zed, Firefox, and Luciole. Install them separately if you want the full setup; Luciole is the default file manager binding (`SUPER+E`). The OpenMono Nerd font and the `adw-gtk3` GTK theme are also expected but not installed by the script.
 
@@ -119,6 +120,14 @@ dotfiles/
 │   │   └── settings.ini
 │   ├── gtk-4.0/                # GTK 4 application theming
 │   │   └── gtk.css
+│   ├── hypr/                   # Hyprland (alternate compositor, Lua config)
+│   │   ├── hyprland.lua        # Entry point: programs, env, autostart
+│   │   ├── monitors.lua        # Monitors and per-monitor tag workspaces
+│   │   ├── appearance.lua      # Wisteria palette, gaps, blur, animations
+│   │   ├── input.lua           # Keyboard, touchpad, mouse
+│   │   ├── keybinds.lua        # Mango keybinds and media keys
+│   │   ├── rules.lua           # Window rules
+│   │   └── tags.lua            # Per-monitor tag helpers
 │   ├── kitty/                  # Terminal emulator
 │   │   └── kitty.conf
 │   ├── luciole/                # GUI file manager
@@ -148,7 +157,8 @@ dotfiles/
 │   │   │   └── wisteria.conf
 │   │   └── qt6ct.conf
 │   ├── xdg-desktop-portal/     # Wayland portals
-│   │   └── mango-portals.conf
+│   │   ├── mango-portals.conf
+│   │   └── hyprland-portals.conf
 │   ├── xdg-desktop-portal-wlr/
 │   │   └── config
 │   ├── yazi/                   # TUI file manager (kept, unused)
