@@ -141,8 +141,11 @@ PACMAN_PACKAGES=(
 	# Build tools (needed to bootstrap an AUR helper if one is missing)
 	base-devel git
 
-	# Compositor and desktop shell
-	mangowm swaybg kitty fuzzel dunst
+	# Compositors and desktop shell (Mango kept as fallback, Hyprland primary)
+	mangowm hyprland swaybg kitty fuzzel dunst
+
+	# Hyprland ecosystem (wallpaper, polkit agent, GUI utilities)
+	hyprpaper hyprpolkitagent hyprland-guiutils
 
 	# Audio and media
 	pipewire pipewire-audio pipewire-pulse pipewire-alsa wireplumber playerctl
@@ -154,8 +157,8 @@ PACMAN_PACKAGES=(
 	# Fonts, icons, Qt theming
 	ttf-cascadia-code-nerd noto-fonts noto-fonts-emoji papirus-icon-theme qt6ct
 
-	# Wayland portals
-	xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr
+	# Wayland portals (wlr for the Mango fallback, hyprland for Hyprland)
+	xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr xdg-desktop-portal-hyprland
 
 	# Used by the bar / power menu / headset / bluetooth scripts
 	efibootmgr solaar upower bluez bluez-utils libnotify

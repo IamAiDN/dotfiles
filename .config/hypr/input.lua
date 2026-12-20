@@ -12,8 +12,9 @@ hl.config({
         repeat_delay         = 600,   -- Mango: repeat_delay=600
         numlock_by_default   = false, -- Mango: numlock_on=0
 
-        -- Mango: sloppy_focus=1 -> loose follow_mouse
-        follow_mouse = 2,
+        -- Hovering a tile focuses it (follow_mouse=2 detaches mouse from
+        -- keyboard focus and requires a click, which is not what we want).
+        follow_mouse = 1,
 
         sensitivity   = 0.0,      -- Mango: mouse_accel_speed=0.0
         accel_profile = "adaptive", -- Mango: mouse_accel_profile=1

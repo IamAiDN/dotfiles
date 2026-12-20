@@ -26,9 +26,12 @@ hl.env("AQ_DRM_DEVICES", "/dev/dri/card1")
 ---- AUTOSTART ----
 -----------------------
 
--- Mirrors exec_once lines from mango/config.conf (no bar: Quickshell comes later).
+-- Hyprland services plus the app autostarts from mango/config.conf.
+-- Mango keeps swaybg; Hyprland uses hyprpaper (configured in hyprpaper.conf).
+-- No bar yet: Quickshell comes later.
 hl.on("hyprland.start", function()
-    hl.exec_cmd("swaybg -i ~/Pictures/wp/wp.png -m fill")
+    hl.exec_cmd("command -v hyprpaper >/dev/null 2>&1 && hyprpaper")
+    hl.exec_cmd("[ -x /usr/lib/hyprpolkitagent/hyprpolkitagent ] && /usr/lib/hyprpolkitagent/hyprpolkitagent")
     hl.exec_cmd("command -v discord >/dev/null 2>&1 && discord")
     hl.exec_cmd("command -v steam >/dev/null 2>&1 && steam -silent")
     hl.exec_cmd("command -v gsr-ui >/dev/null 2>&1 && gsr-ui")

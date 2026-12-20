@@ -18,9 +18,9 @@
 | Component | Tool | Highlights & Notes |
 | :--- | :--- | :--- |
 | **Compositor** | [`mango`](.config/mango) | Modular setup (`config`, `appearance`, `input`, `keybinds`, `monitors`) |
-| **Alternate Compositor** | [`hypr`](.config/hypr) | Hyprland Lua config mirroring the Mango setup: same keybinds, Wisteria styling, per-monitor tags and window rules |
-| **Status Bar** | [`mangobar`](.config/mangobar) | Wisteria bar with workspaces, clock, media, interactive audio, a controller/headset battery pill, & power menu |
-| **Wallpaper** | `swaybg` | Lightweight Wayland background daemon spawned via `mango` (`exec_once`) |
+| **Alternate Compositor** | [`hypr`](.config/hypr) | Hyprland Lua config mirroring the Mango setup: same keybinds, Wisteria styling, per-monitor tags and window rules; uses `hyprpaper` + `hyprpolkitagent` |
+| **Status Bar** | [`mangobar`](.config/mangobar) | Wisteria bar with workspaces, clock, media, interactive audio, a controller/headset battery pill, & power menu (Mango only; Hyprland bar TBD with Quickshell) |
+| **Wallpaper** | `swaybg` / `hyprpaper` | `swaybg` for Mango (`exec_once`), [`hyprpaper`](.config/hypr/hyprpaper.conf) for Hyprland |
 | **Terminal** | [`kitty`](.config/kitty) | GPU-accelerated terminal styling & font configuration |
 | **App Launcher** | [`fuzzel`](.config/fuzzel) | Fast, native Wayland application launcher |
 | **File Manager (GUI)** | [`luciole`](.config/luciole) | Default GUI file manager, Wisteria colors and square corners |
@@ -34,7 +34,7 @@
 | **GTK Theming** | [`gtk-3.0`](.config/gtk-3.0) / [`gtk-4.0`](.config/gtk-4.0) | Dark GTK setup on `adw-gtk3-dark` plus Wisteria CSS colors |
 | **Fonts** | [`fontconfig`](.config/fontconfig) | OpenMono Nerd rendering hints and the `cv01` feature |
 | **Screen Recording** | `gpu-screen-recorder` | Overlay and replay controls bound in `mango` (Alt+Z, Alt+F9, Alt+F10) |
-| **Portals** | [`xdg-desktop-portal`](.config/xdg-desktop-portal) | Screen sharing, file pickers, and `wlr` portal integration |
+| **Portals** | [`xdg-desktop-portal`](.config/xdg-desktop-portal) | Screen sharing and file pickers; `hyprland` portal for Hyprland, `wlr` portal for the Mango fallback |
 
 ---
 
@@ -122,6 +122,7 @@ dotfiles/
 │   │   └── gtk.css
 │   ├── hypr/                   # Hyprland (alternate compositor, Lua config)
 │   │   ├── hyprland.lua        # Entry point: programs, env, autostart
+│   │   ├── hyprpaper.conf      # Hyprland wallpaper config
 │   │   ├── monitors.lua        # Monitors and per-monitor tag workspaces
 │   │   ├── appearance.lua      # Wisteria palette, gaps, blur, animations
 │   │   ├── input.lua           # Keyboard, touchpad, mouse
