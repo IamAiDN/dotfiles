@@ -19,7 +19,7 @@
 | :--- | :--- | :--- |
 | **Compositor** | [`mango`](.config/mango) | Modular setup (`config`, `appearance`, `input`, `keybinds`, `monitors`) |
 | **Alternate Compositor** | [`hypr`](.config/hypr) | Hyprland Lua config mirroring the Mango setup: same keybinds, Wisteria styling, per-monitor tags and window rules; uses `hyprpaper` + `hyprpolkitagent` |
-| **Status Bar** | [`mangobar`](.config/mangobar) | Wisteria bar with workspaces, clock, media, interactive audio, a controller/headset battery pill, & power menu (Mango only; Hyprland bar TBD with Quickshell) |
+| **Status Bar** | [`mangobar`](.config/mangobar) / [`quickshell`](.config/quickshell) | `mangobar` for Mango (workspaces, clock, media, audio, battery pill, power menu). `quickshell` provides a macOS-style dynamic island for Hyprland: a top-center pill that expands on hover with per-monitor tags, clock, media controls, audio, device battery and power menu |
 | **Wallpaper** | `swaybg` / `hyprpaper` | `swaybg` for Mango (`exec_once`), [`hyprpaper`](.config/hypr/hyprpaper.conf) for Hyprland |
 | **Terminal** | [`kitty`](.config/kitty) | GPU-accelerated terminal styling & font configuration |
 | **App Launcher** | [`fuzzel`](.config/fuzzel) | Fast, native Wayland application launcher |
@@ -153,6 +153,13 @@ dotfiles/
 │   │   │   └── wisteria.micro
 │   │   ├── bindings.json
 │   │   └── settings.json
+│   ├── quickshell/             # Hyprland bar (dynamic island)
+│   │   └── island/
+│   │       ├── shell.qml       # Per-screen entry point
+│   │       ├── Island.qml      # Pill / expanded panel
+│   │       ├── EqBars.qml      # Animated playing equalizer
+│   │       ├── IconButton.qml  # Reusable icon button
+│   │       └── theme.js        # Wisteria palette
 │   ├── qt6ct/                  # Qt6 theming
 │   │   ├── colors/
 │   │   │   └── wisteria.conf

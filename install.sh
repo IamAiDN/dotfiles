@@ -144,8 +144,8 @@ PACMAN_PACKAGES=(
 	# Compositors and desktop shell (Mango kept as fallback, Hyprland primary)
 	mangowm hyprland swaybg kitty fuzzel dunst
 
-	# Hyprland ecosystem (wallpaper, polkit agent, GUI utilities)
-	hyprpaper hyprpolkitagent hyprland-guiutils
+	# Hyprland ecosystem (wallpaper, polkit agent, GUI utilities, Quickshell bar)
+	hyprpaper hyprpolkitagent hyprland-guiutils quickshell
 
 	# Audio and media
 	pipewire pipewire-audio pipewire-pulse pipewire-alsa wireplumber playerctl
@@ -294,6 +294,7 @@ LINKS=(
 	.config/gtk-3.0
 	.config/gtk-4.0
 	.config/hypr
+	.config/quickshell
 	.config/fontconfig
 	.config/xdg-desktop-portal
 	.config/xdg-desktop-portal-wlr
