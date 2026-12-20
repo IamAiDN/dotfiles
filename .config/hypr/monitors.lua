@@ -1,6 +1,6 @@
 local outputs = {
-    { name = "DP-1",     mode = "1920x1080@144", position = "0x0",    layout = "dwindle"  },
-    { name = "HDMI-A-1", mode = "1920x1080@60",  position = "1920x0", layout = "dwindle"  },
+    { name = "DP-1",     mode = "1920x1080@144", position = "0x0",    layout = "dwindle" },
+    { name = "HDMI-A-1", mode = "1920x1080@60",  position = "1920x0", layout = "dwindle" },
 }
 
 local tag_count = 9
@@ -14,16 +14,10 @@ for _, output in ipairs(outputs) do
     })
 
     for tag = 1, tag_count do
-        -- Mango: tag 2 on DP-1 uses scroller; everything else is dwindle.
-        local layout = output.layout
-        if output.name == "DP-1" and tag == 2 then
-            layout = "scrolling"
-        end
-
         hl.workspace_rule({
             workspace = output.name .. "_" .. tag,
             monitor   = output.name,
-            layout    = layout,
+            layout    = output.layout,
             -- Tag 1 is the default workspace on each monitor.
             default   = tag == 1,
         })
