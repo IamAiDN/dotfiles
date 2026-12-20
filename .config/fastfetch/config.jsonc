@@ -1,125 +1,106 @@
-// Based on exmaple 14.jsonc -> Inspired by Catnap
+// Wisteria fastfetch config — framed layout, full Arch logo.
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
     "logo": {
+        "type": "builtin",
+        "source": "arch",
         "padding": {
-            "top": 2,
-            "left": 2
+            "top": 1,
+            "left": 2,
+            "right": 3
         },
         "color": {
-            "1": "#9d7cd8",  // Wisteria accent
-            "2": "#8f9fe8"   // Wisteria blue detail
+            "1": "38;2;157;124;216",
+            "2": "38;2;143;159;232"
         }
     },
     "display": {
-        "separator": "",
+        "separator": " ",
         "constants": [
-            "──────────────" // {$1}, used in Custom module
+            "──────────────────────────────────────────────",
+            "────────────────────────────────────────────────────────"
         ],
         "key": {
-            "width": 10
+            "width": 8
         }
     },
     "modules": [
         {
-            "type": "custom", // HardwareStart
-            // {#1} is equivalent to `\u001b[1m`. {#} is equivalent to `\u001b[m`
-            "format": "{##8b84a3}┌{$1} Hardware {$1}{$1}┐{#}"
+            "type": "custom",
+            "format": "{#38;2;157;124;216}aidn{#}{#38;2;139;132;163}@{#}{#38;2;143;159;232}arch{#}"
+        },
+        {
+            "type": "custom",
+            "format": "{#38;2;61;55;82}┌─ hardware {$1}┐{#}"
         },
         {
             "key": "CPU",
             "type": "cpu",
             "showPeCoreCount": true,
-            "keyColor": "#e2b58d"
+            "keyColor": "38;2;226;181;141"
         },
         {
             "key": "GPU",
             "type": "gpu",
-            "keyColor": "#9ccf9f"
-        },
-        {
-            "key": "Display",
-            "type": "display",
-            "keyColor": "#7fc6c2"
-        },
-        {
-            "key": "Disk",
-            "type": "disk",
-            "folders": "/home",
-            "keyColor": "#8f9fe8"
+            "keyColor": "38;2;156;207;159"
         },
         {
             "key": "Memory",
             "type": "memory",
-            "keyColor": "#eb6f92"
+            "keyColor": "38;2;235;111;146"
         },
         {
-            "key": "Swap",
-            "type": "swap",
-            "keyColor": "#9d7cd8"
+            "key": "Disk",
+            "type": "disk",
+            "folders": "/",
+            "keyColor": "38;2;143;159;232"
         },
         {
-            "type": "custom", // InformationEnd
-            "format": "{##8b84a3}└{$1}────────────────────────{$1}┘{#}"
+            "key": "Uptime",
+            "type": "uptime",
+            "keyColor": "38;2;127;198;194"
         },
         {
-            "type": "custom", // SoftwareStart
-            // {#1} is equivalent to `\u001b[1m`. {#} is equivalent to `\u001b[m`
-            "format": "{##8b84a3}┌{$1} Software {$1}{$1}┐{#}"
+            "type": "custom",
+            "format": "{#38;2;61;55;82}└{$2}┘{#}"
+        },
+        {
+            "type": "custom",
+            "format": "{#38;2;61;55;82}┌─ session {$1}┐{#}"
         },
         {
             "key": "OS",
             "type": "os",
-            "keyColor": "#e2b58d"
+            "keyColor": "38;2;226;181;141"
         },
         {
             "key": "Kernel",
             "type": "kernel",
-            "keyColor": "#e2b58d"
-        },
-        {
-            "key": "DM",
-            "type": "lm",
-            "keyColor": "#9d7cd8"
-        },
-        {
-            "key": "DE",
-            "type": "de",
-            "keyColor": "#eb6f92"
+            "keyColor": "38;2;226;181;141"
         },
         {
             "key": "WM",
             "type": "wm",
-            "keyColor": "#9ccf9f"
+            "keyColor": "38;2;156;207;159"
         },
         {
             "key": "Theme",
             "type": "theme",
-            "keyColor": "#9ccf9f"
-        },
-        {
-            "key": "Icons",
-            "type": "icons",
-            "keyColor": "#7fc6c2"
-        },
-        {
-            "key": "Font",
-            "type": "terminalfont",
-            "keyColor": "#8f9fe8"
-        },
-        {
-            "key": "Terminal",
-            "type": "terminal",
-            "keyColor": "#8f9fe8"
+            "keyColor": "38;2;156;207;159"
         },
         {
             "key": "Shell",
             "type": "shell",
-            "keyColor": "#8f9fe8"
+            "keyColor": "38;2;143;159;232"
         },
         {
-            "type": "custom", // InformationEnd
-            "format": "{##8b84a3}└{$1}────────────────────────{$1}┘{#}"
+            "key": "Pkgs",
+            "type": "packages",
+            "keyColor": "38;2;235;111;146"
+        },
+        {
+            "type": "custom",
+            "format": "{#38;2;61;55;82}└{$2}┘{#}"
         }
     ]
 }

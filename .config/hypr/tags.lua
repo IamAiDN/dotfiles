@@ -1,6 +1,3 @@
--- Helpers for Mango-style per-monitor tags.
--- Workspace names are "<monitor>_<tag>" (see monitors.lua).
-
 local M = {}
 
 M.outputs = { "DP-1", "HDMI-A-1" }

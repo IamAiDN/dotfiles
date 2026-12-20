@@ -2,9 +2,9 @@
     "height": 24,
     "layer": "top",
 
-    "modules-left": ["workspaces"],
+    "modules-left": ["workspaces", "custom/fade-left"],
     "modules-center": ["clock#time"],
-    "modules-right": ["custom/media","custom/audio", "custom/devices", "custom/power"],
+    "modules-right": ["custom/fade-right", "custom/media", "custom/audio", "custom/devices", "custom/power"],
 
     "workspaces": {
         "on-click": "activate",

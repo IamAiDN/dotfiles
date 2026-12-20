@@ -2,3 +2,6 @@ schema_version = 1
 
 [browser]
 show_hidden = false
+show_preview = false
+sidebar_width = 182
+view_mode = "list"

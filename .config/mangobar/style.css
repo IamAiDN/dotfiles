@@ -4,6 +4,8 @@
 @define-color muted  #8b84a3;
 @define-color accent #9d7cd8;
 @define-color urgent #eb6f92;
+@define-color block  #3d3752cc;
+@define-color middle #181622cc;
 
 * {
     font-family: "OpenMono Nerd";
@@ -19,7 +21,7 @@
 }
 
 #bar {
-    background-color: #181622cc;
+    background-color: @middle;
     margin: 4px 8px;
     border-radius: 0;
     padding: 0 10px;
@@ -27,16 +29,19 @@
 
 /* Workspaces */
 #tags {
-    margin: 0 3px;
+    margin: 0;
+    padding: 0 10px;
     color: @muted;
+    background-color: @block;
     border-radius: 0;
 }
 
 #tags.occupied { color: @fg; }
 #tags.active   {
-    background-color: #9d7cd8;
-    color: #131120;
-    padding: 0 6px;
+    background-color: @block;
+    color: @accent;
+    font-weight: bold;
+    padding: 0 10px;
     border-radius: 0;
 }
 #tags.urgent   { color: @urgent; }
@@ -48,20 +53,41 @@
     margin: 0 8px;
 }
 
+/* Fade modules disabled */
+#custom-fade-left,
+#custom-fade-right {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    color: transparent;
+    background: none;
+}
+
 #custom-media {
     color: @muted;
-    margin: 0 8px;
+    background-color: @block;
+    margin: 0;
+    padding: 0 8px;
 }
 
 /* Right: Clean monochrome with hover feedback */
-#custom-devices { margin: 0 8px; color: @muted; }
-#custom-audio   {
-	margin: 0 8px;
-	font-size: 14px;
-	color: @muted;
+#custom-devices {
+    color: @muted;
+    background-color: @block;
+    margin: 0;
+    padding: 0 8px;
 }
-#custom-power   {
-    margin: 0 10px 0 8px;
+#custom-audio {
+    margin: 0;
+    padding: 0 8px;
+    font-size: 14px;
+    color: @muted;
+    background-color: @block;
+}
+#custom-power {
+    margin: 0;
+    padding: 0 10px;
     font-size: 13px;
     color: @muted;
+    background-color: @block;
 }

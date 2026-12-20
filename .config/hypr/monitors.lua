@@ -1,8 +1,3 @@
--- Monitors and per-monitor tag workspaces.
--- Mirrors mango/monitors.conf: Mango tags are per-monitor, while Hyprland
--- workspaces are global, so each monitor gets its own named workspace set:
---   DP-1_1 .. DP-1_9 and HDMI-A-1_1 .. HDMI-A-1_9
-
 local outputs = {
     { name = "DP-1",     mode = "1920x1080@144", position = "0x0",    layout = "dwindle"  },
     { name = "HDMI-A-1", mode = "1920x1080@60",  position = "1920x0", layout = "dwindle"  },

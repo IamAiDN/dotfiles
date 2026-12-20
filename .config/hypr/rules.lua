@@ -1,6 +1,3 @@
--- Window rules mapped from mango/monitors.conf, plus a couple of useful
--- Hyprland-only fixes that don't conflict with Mango behaviour.
-
 -- Discord opens on tag 1 on HDMI-A-1.
 hl.window_rule({
     name  = "discord-hdmi-tag1",

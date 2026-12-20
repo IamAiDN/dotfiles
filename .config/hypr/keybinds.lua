@@ -1,6 +1,3 @@
--- Keybinds mapped from mango/keybinds.conf, plus hardware/media keys.
--- Mango per-monitor tags are emulated via tags.lua.
-
 local tags = require("tags")
 
 local mainMod = "SUPER"
@@ -8,8 +5,6 @@ local mainMod = "SUPER"
 -----------------
 ---- HELPERS ----
 -----------------
-
--- Mango minimize/restore emulated with a special workspace (SUPER+I / SUPER+SHIFT+I).
 local MINIMIZED_TAG = "minimized"
 local MINIMIZED_WS = "special:minimized"
 
@@ -37,7 +32,6 @@ local function restore_minimized()
     end
 end
 
--- Mango gaps binds: ALT+SHIFT+X increment, ALT+SHIFT+Z decrement, ALT+SHIFT+R toggle.
 local gap_delta = 0
 local gaps_hidden = false
 
@@ -205,8 +199,8 @@ hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
 hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
+-- hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
+-- hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
 
 hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
