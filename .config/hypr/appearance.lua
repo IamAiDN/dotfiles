@@ -103,16 +103,19 @@ hl.config({
 ----------------------
 ---- ANIMATIONS ----
 ----------------------
-hl.curve("smoothOut", { type = "bezier", points = { {0.23, 1}, {0.32, 1} } })
-hl.animation({ leaf = "border",     enabled = true, speed = 5.39, bezier = "smoothOut" })
-hl.animation({ leaf = "windows",    enabled = true, speed = 4.5,  bezier = "smoothOut", style = "slide left" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 2.0,  bezier = "smoothOut", style = "slide right" })
+hl.curve("rislandOut", { type = "bezier", points = { {0.34, 1}, {0.64, 1} } })
+hl.animation({ leaf = "border",           enabled = true, speed = 3.4, bezier = "rislandOut" })
+hl.animation({ leaf = "windows",          enabled = true, speed = 3.4, bezier = "rislandOut", style = "slide left" })
+hl.animation({ leaf = "workspaces",       enabled = true, speed = 3.4, bezier = "rislandOut", style = "slide right" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 3.4, bezier = "rislandOut", style = "slidevert" })
+hl.animation({ leaf = "layersIn",         enabled = true, speed = 3.4, bezier = "rislandOut" })
+hl.animation({ leaf = "layersOut",        enabled = true, speed = 3.4, bezier = "rislandOut" })
 
 ---------------------
 ---- LAYER RULES ----
 ---------------------
 hl.layer_rule({
-    name  = "mango-launcher-animation",
+    name  = "fuzzel-popin",
     match = { namespace = "^(launcher|fuzzel)$" },
-    animation = "popin 85%",
+    animation = "popin 95%",
 })
