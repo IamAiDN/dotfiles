@@ -3,6 +3,7 @@
 #
 
 export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
 export EDITOR=micro
 
 # If not running interactively, don't do anything

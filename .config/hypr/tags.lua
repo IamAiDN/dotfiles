@@ -3,8 +3,13 @@ local M = {}
 M.outputs = { "DP-1", "HDMI-A-1" }
 M.tag_count = 9
 
+local MONITOR_BASE = {
+    ["DP-1"] = 0,
+    ["HDMI-A-1"] = 10,
+}
+
 function M.ws_name(output, tag)
-    return output .. "_" .. tag
+    return tostring((MONITOR_BASE[output] or 0) + tag)
 end
 
 local function active_monitor()
@@ -21,7 +26,11 @@ local function parse_tag(ws)
         return nil
     end
     local name = ws.addressable_name or ws.name or ""
-    return tonumber(name:match("_(%d+)$"))
+    local id = tonumber(name:match("_(%d+)$")) or tonumber(name)
+    if not id then
+        return nil
+    end
+    return ((id - 1) % M.tag_count) + 1
 end
 
 local function current_tag()
@@ -99,7 +108,6 @@ function M.swap_tag(delta)
     local here_name = M.ws_name(out, tag)
     local there_name = M.ws_name(out, target)
 
-    -- Snapshot windows on both tags before moving anything.
     local here_windows = hl.get_workspace_windows(here_name) or {}
     local there_windows = hl.get_workspace_windows(there_name) or {}
 
@@ -110,7 +118,6 @@ function M.swap_tag(delta)
         hl.dispatch(hl.dsp.window.move({ window = win, workspace = here_name, follow = false }))
     end
 
-    -- Follow the tag that now holds the previously active windows.
     M.focus(out, target)
 end
 

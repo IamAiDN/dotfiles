@@ -1,7 +1,7 @@
 hl.config({
     general = {
-        gaps_in  = 4,
-        gaps_out = { top = 5, right = 3, bottom = 3, left = 3 },
+        gaps_in  = 2,
+        gaps_out = { top = 1, right = 5, bottom = 5, left = 5 },
         border_size = 1,
 
         col = {
@@ -21,8 +21,8 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 4,
-        rounding_power = 1,
+        rounding         = 8,
+        rounding_power = 2,
 
         active_opacity   = 1.0,
         inactive_opacity = 0.92,
@@ -105,7 +105,7 @@ hl.config({
 ----------------------
 hl.curve("smoothOut", { type = "bezier", points = { {0.23, 1}, {0.32, 1} } })
 hl.animation({ leaf = "border",     enabled = true, speed = 5.39, bezier = "smoothOut" })
-hl.animation({ leaf = "windows",    enabled = true, speed = 4.5,  bezier = "smoothOut", style = "slide" })
+hl.animation({ leaf = "windows",    enabled = true, speed = 4.5,  bezier = "smoothOut", style = "slide left" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 2.0,  bezier = "smoothOut", style = "slide right" })
 
 ---------------------
@@ -115,10 +115,4 @@ hl.layer_rule({
     name  = "mango-launcher-animation",
     match = { namespace = "^(launcher|fuzzel)$" },
     animation = "popin 85%",
-})
-
-hl.layer_rule({
-    name  = "mango-notifications-animation",
-    match = { namespace = "^(notifications|dunst)$" },
-    animation = "slide",
 })

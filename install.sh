@@ -138,14 +138,14 @@ check_environment() {
 # ---------------------------------------------------------------------------
 
 PACMAN_PACKAGES=(
-	# Build tools (needed to bootstrap an AUR helper if one is missing)
+	# Build tools
 	base-devel git
 
-	# Compositors and desktop shell (Mango kept as fallback, Hyprland primary)
-	mangowm hyprland swaybg kitty fuzzel dunst
+	# Compositor and desktop shell
+	hyprland kitty fuzzel thunar
 
-	# Hyprland ecosystem (wallpaper, polkit agent, GUI utilities, Quickshell bar)
-	hyprpaper hyprpolkitagent hyprland-guiutils quickshell
+	# Hyprland ecosystem (wallpaper, polkit agent, GUI utilities)
+	hyprpaper hyprpolkitagent hyprland-guiutils
 
 	# Audio and media
 	pipewire pipewire-audio pipewire-pulse pipewire-alsa wireplumber playerctl
@@ -157,53 +157,15 @@ PACMAN_PACKAGES=(
 	# Fonts, icons, Qt theming
 	ttf-cascadia-code-nerd noto-fonts noto-fonts-emoji papirus-icon-theme qt6ct
 
-	# Wayland portals (wlr for the Mango fallback, hyprland for Hyprland)
-	xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-wlr xdg-desktop-portal-hyprland
+	# Wayland portals (hyprland portal, gtk for file pickers)
+	xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-hyprland
 
-	# Used by the bar / power menu / headset / bluetooth scripts
+	# Bluetooth, power/boot and notification support
 	efibootmgr solaar upower bluez bluez-utils libnotify
 
 	# Small utilities used by the configs
-	micro fastfetch github-cli yazi
+	micro fastfetch github-cli
 )
-
-AUR_PACKAGES=(
-	mangobar-git
-)
-
-ensure_aur_helper() {
-	if command -v yay >/dev/null 2>&1; then
-		HELPER="yay"
-		return
-	fi
-	if command -v paru >/dev/null 2>&1; then
-		HELPER="paru"
-		return
-	fi
-
-	log "No AUR helper found; bootstrapping yay-bin"
-	if [ "$DRY_RUN" -eq 1 ]; then
-		printf '  [dry-run] git clone https://aur.archlinux.org/yay-bin.git\n'
-		printf '  [dry-run] (cd yay-bin && makepkg -si --noconfirm)\n'
-		HELPER="yay"
-		return
-	fi
-
-	local tmp
-	tmp="$(mktemp -d)"
-	if ! git clone --depth=1 https://aur.archlinux.org/yay-bin.git "$tmp/yay-bin"; then
-		rm -rf "$tmp"
-		die "Could not clone yay-bin."
-	fi
-	if ! (cd "$tmp/yay-bin" && makepkg -si --noconfirm); then
-		rm -rf "$tmp"
-		die "Building yay-bin failed."
-	fi
-	rm -rf "$tmp"
-
-	command -v yay >/dev/null 2>&1 || die "yay was built but is not on PATH."
-	HELPER="yay"
-}
 
 install_packages() {
 	if [ "$INSTALL_PACKAGES" -eq 0 ]; then
@@ -213,11 +175,6 @@ install_packages() {
 
 	log "Installing official-repo packages"
 	run sudo pacman -Syu --needed "${CONFIRM[@]}" "${PACMAN_PACKAGES[@]}"
-
-	ensure_aur_helper
-
-	log "Installing AUR packages"
-	run "$HELPER" -S --needed "${CONFIRM[@]}" "${AUR_PACKAGES[@]}"
 }
 
 # ---------------------------------------------------------------------------
@@ -282,23 +239,16 @@ LINKS=(
 	.bashrc
 	.bash_profile
 	.gitconfig
-	.config/dunst
 	.config/fastfetch
 	.config/fuzzel
 	.config/kitty
-	.config/luciole
-	.config/mango
-	.config/mangobar
 	.config/micro
 	.config/qt6ct
 	.config/gtk-3.0
 	.config/gtk-4.0
 	.config/hypr
-	.config/quickshell
 	.config/fontconfig
 	.config/xdg-desktop-portal
-	.config/xdg-desktop-portal-wlr
-	.config/yazi
 	.config/zed
 	.local/share/color-schemes/Wisteria.colors
 )
@@ -411,31 +361,9 @@ fix_qt6ct_path() {
 	run sed -i "s|^color_scheme_path=.*$|$desired|" "$conf"
 }
 
-# adjust_exec_once CMD "exec_once=line"
-# Comments the line out when CMD is missing, and restores it when CMD exists.
-adjust_exec_once() {
-	local cmd="$1"
-	local line="$2"
-	local conf="$REPO/.config/mango/config.conf"
-
-	if command -v "$cmd" >/dev/null 2>&1; then
-		if grep -qxF "# $line" "$conf"; then
-			log "Re-enabling startup entry for installed app: $cmd"
-			run sed -i "s|^# ${line}$|${line}|" "$conf"
-		fi
-	else
-		if grep -qxF "$line" "$conf"; then
-			log "Disabling startup entry for missing app: $cmd"
-			run sed -i "s|^${line}$|# ${line}|" "$conf"
-		fi
-	fi
-}
-
 apply_fixups() {
 	log "Applying machine-specific fixups"
 	fix_qt6ct_path
-	adjust_exec_once steam "exec_once=steam -silent"
-	adjust_exec_once discord "exec_once=discord"
 }
 
 # ---------------------------------------------------------------------------
@@ -477,9 +405,8 @@ summary() {
 
 	printf '\n'
 	log "Next steps"
-	printf '  - Log out and pick Mango from your login manager, or start it from a TTY.\n'
-	printf '  - Review ~/.config/mango/monitors.conf (outputs and layout are machine-specific).\n'
-	printf '  - Review ~/.config/mangobar/audio.sh (audio sink names are machine-specific).\n'
+	printf '  - Log out and pick Hyprland from your login manager, or start it from a TTY.\n'
+	printf '  - Review ~/.config/hypr/monitors.lua (outputs and layout are machine-specific).\n'
 	printf '  - Make sure efibootmgr lists a "Windows Boot Manager" entry (the power menu finds it by label).\n'
 	printf '  - Run "gh auth login" if you want the dotsync shell function to push.\n'
 }

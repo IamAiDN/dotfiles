@@ -1,4 +1,4 @@
--- Hyprland configuration aligned with the MangoWM setup in ~/.config/mango.
+-- Hyprland configuration.
 -- Entry point: environment, autostart and module loading.
 
 require("monitors")
@@ -26,7 +26,7 @@ hl.env("AQ_DRM_DEVICES", "/dev/dri/card1")
 -----------------------
 hl.on("hyprland.start", function()
     hl.exec_cmd("command -v hyprpaper >/dev/null 2>&1 && hyprpaper")
-    hl.exec_cmd("command -v qs >/dev/null 2>&1 && qs -c island -n")
+    hl.exec_cmd("PATH=\"$HOME/.cargo/bin:$PATH\"; command -v risland >/dev/null 2>&1 && exec risland > \"$XDG_RUNTIME_DIR/risland.log\" 2>&1")
     hl.exec_cmd("[ -x /usr/lib/hyprpolkitagent/hyprpolkitagent ] && /usr/lib/hyprpolkitagent/hyprpolkitagent")
     hl.exec_cmd("command -v discord >/dev/null 2>&1 && discord")
     hl.exec_cmd("command -v steam >/dev/null 2>&1 && steam -silent")

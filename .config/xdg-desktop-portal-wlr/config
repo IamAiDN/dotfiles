@@ -1,3 +1,0 @@
-[screencast]
-chooser_type=dmenu
-chooser_cmd=fuzzel -d -l 10 -p 'Share: '
