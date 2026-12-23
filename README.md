@@ -8,7 +8,7 @@
 ![Display](https://img.shields.io/badge/Display-Wayland-FFBC00?style=for-the-badge&logo=wayland&logoColor=black)
 ![Theme](https://img.shields.io/badge/Palette-Wisteria-9D7CD8?style=for-the-badge)
 
-<img width="1920" height="1080" alt="Desktop screenshot" src="https://github.com/user-attachments/assets/350b84af-8898-4559-84f1-0d9d66fb26ba" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/902ba862-2fec-40d1-a37e-6d94bb66ec74" />
 </div>
 
 ---
